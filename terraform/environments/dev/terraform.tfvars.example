@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in values from your own tenancy.
+tenancy_ocid   = "ocid1.tenancy.oc1..example"
+region         = "ap-mumbai-1"
+compartment_id = "ocid1.compartment.oc1..example"
+
+topic_name         = "platform-oncall"
+alarm_display_name = "app-cpu-high"
+namespace          = "oci_computeagent"
+metric_name        = "CpuUtilization"
+interval           = "5m"
+statistic          = "mean"
+threshold          = 85
+severity           = "CRITICAL"
+pending_duration   = "PT5M"
