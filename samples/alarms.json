@@ -1,0 +1,28 @@
+{
+  "topics": [{ "id": "ocid1.onstopic.oc1..oncall", "name": "platform-oncall" }],
+  "alarms": [
+    {
+      "display_name": "app-cpu-high",
+      "namespace": "oci_computeagent",
+      "query": "CpuUtilization[5m].mean() > 85",
+      "severity": "CRITICAL",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": ["ocid1.onstopic.oc1..oncall"],
+      "is_enabled": true,
+      "pending_duration": "PT5M",
+      "message_format": "ONS_OPTIMIZED_MESSAGE",
+      "body": "CPU above 85% for 5 minutes on the app tier."
+    },
+    {
+      "display_name": "bucket-storage-growing",
+      "namespace": "oci_objectstorage",
+      "query": "StoredBytes[1h].max() > 500000000000",
+      "severity": "WARNING",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": ["ocid1.onstopic.oc1..oncall"],
+      "is_enabled": true,
+      "message_format": "ONS_OPTIMIZED_MESSAGE",
+      "body": "Stored bytes passed 500 GB."
+    }
+  ]
+}
