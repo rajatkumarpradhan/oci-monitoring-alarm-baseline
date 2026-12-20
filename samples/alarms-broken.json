@@ -1,0 +1,47 @@
+{
+  "topics": [{ "id": "ocid1.onstopic.oc1..oncall", "name": "platform-oncall" }],
+  "alarms": [
+    {
+      "display_name": "cpu-flapping",
+      "namespace": "oci_computeagent",
+      "query": "CpuUtilization[1m].mean() > 50",
+      "severity": "CRITICAL",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": ["ocid1.onstopic.oc1..oncall"],
+      "is_enabled": true,
+      "message_format": "ONS_OPTIMIZED_MESSAGE",
+      "body": "CPU above 50%."
+    },
+    {
+      "display_name": "cpu-flapping-again",
+      "namespace": "oci_computeagent",
+      "query": "CpuUtilization[1m].mean() > 50",
+      "severity": "WARNING",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": ["ocid1.onstopic.oc1..oncall"],
+      "is_enabled": false,
+      "body": "Same condition as cpu-flapping."
+    },
+    {
+      "display_name": "silent-and-nowhere",
+      "namespace": "oci_quantum",
+      "query": "QueueDepth[5m].mean() 100",
+      "severity": "URGENT",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": [],
+      "is_enabled": true,
+      "message_format": "PLAIN_TEXT"
+    },
+    {
+      "display_name": "ghost-topic",
+      "namespace": "oci_vcn",
+      "query": "VnicFromNetworkBytes[5m].sum() > 1000000",
+      "severity": "INFO",
+      "metric_compartment_id": "ocid1.compartment.oc1..prod",
+      "destinations": ["ocid1.onstopic.oc1..nope"],
+      "is_enabled": true,
+      "message_format": "ONS_OPTIMIZED_MESSAGE",
+      "body": "VCN egress above 1 MB/s."
+    }
+  ]
+}
